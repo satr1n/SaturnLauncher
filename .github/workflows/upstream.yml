@@ -1,0 +1,23 @@
+name: Build Pojav upstream baseline
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: PojavLauncherTeam/PojavLauncher
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Build upstream debug APK
+        run: bash ./gradlew :app_pojavlauncher:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pojav-upstream-debug
+          path: app_pojavlauncher/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
